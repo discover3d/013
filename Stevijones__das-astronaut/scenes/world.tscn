@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://nqqc4mp12bhh"]
+
+[ext_resource type="Script" uid="uid://dhhujfsb70w14" path="res://scripts/world.gd" id="1_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://dqtwhpkd4yk57" path="res://scenes/ship.tscn" id="2_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://c0t05l6nvvuq7" path="res://scenes/spawner.tscn" id="3_k0juu"]
+[ext_resource type="PackedScene" uid="uid://bbm7y0p6l0bkt" path="res://scenes/hud.tscn" id="4_k0juu"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_rwgxs")
+
+[node name="Spawner" parent="." instance=ExtResource("3_k0juu")]
+
+[node name="Ship" parent="." instance=ExtResource("2_4wyf3")]
+
+[node name="HUD" parent="." instance=ExtResource("4_k0juu")]
+visible = false
+
+[node name="OxygenTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="OxygenTimer" to="." method="_on_oxygen_timer_timeout"]

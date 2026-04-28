@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsd7nc8bkhvco"]
+
+[ext_resource type="PackedScene" uid="uid://btuinln23ggm0" path="res://scenes/rock_base.tscn" id="1_eelcm"]
+[ext_resource type="Texture2D" uid="uid://bufviw7v24t6p" path="res://assets/pixel_asteroid.png" id="2_5b6ke"]
+
+[node name="GoldRock" instance=ExtResource("1_eelcm")]
+mining_time = 3.0
+spawn_offset_from = 0.0
+spawn_offset_to = 0.2
+spawn_range = Vector2(2.5, 3.9)
+
+[node name="Sprite2D" parent="." index="3"]
+texture = ExtResource("2_5b6ke")

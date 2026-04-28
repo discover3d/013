@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgbn4qpjyn5ix"]
+
+[ext_resource type="PackedScene" uid="uid://btuinln23ggm0" path="res://scenes/rock_base.tscn" id="1_g5qfl"]
+[ext_resource type="Texture2D" uid="uid://kb1xrodxg8aw" path="res://assets/horizontal_bar_yellow.png" id="2_hr4kn"]
+
+[node name="GayRock" instance=ExtResource("1_g5qfl")]
+reward_amount = 20
+
+[node name="Sprite2D" parent="." index="3"]
+position = Vector2(-0.5, -27.5)
+scale = Vector2(0.992308, 6.5)
+texture = ExtResource("2_hr4kn")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dei1jft0r6wqw"]
+
+[node name="Upgrades" type="CanvasLayer"]
+
+[node name="GridContainer" type="GridContainer" parent="."]
+offset_left = 394.0
+offset_top = 218.0
+offset_right = 708.0
+offset_bottom = 319.0
+columns = 2
+
+[node name="Button" type="Button" parent="GridContainer"]
+layout_mode = 2
+text = "speed"
+
+[node name="Button2" type="Button" parent="GridContainer"]
+layout_mode = 2
+text = "upgrade 4"
+
+[node name="Button3" type="Button" parent="GridContainer"]
+layout_mode = 2
+text = "upgrade 2"
+
+[node name="Button4" type="Button" parent="GridContainer"]
+layout_mode = 2
+text = "upgrade 5"
+
+[node name="Button5" type="Button" parent="GridContainer"]
+layout_mode = 2
+text = "upgrade 3"

@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://cq33f484bqp6j"]
+
+[ext_resource type="Script" path="res://Objects/Enemy/enemy_generic.gd" id="1_yg12y"]
+[ext_resource type="Script" path="res://Objects/Enemy/enemy_stats.gd" id="2_547vt"]
+[ext_resource type="Texture2D" uid="uid://oty4fc6r0vx7" path="res://Objects/Enemy/enemy_placeholder.png" id="2_wi5vq"]
+[ext_resource type="PackedScene" uid="uid://c60wqnmed5dvi" path="res://Objects/health.tscn" id="3_bec11"]
+[ext_resource type="LabelSettings" uid="uid://cej7crv8jmoia" path="res://Objects/Enemy/debug_font.tres" id="4_l6a2f"]
+
+[sub_resource type="Resource" id="Resource_d1bfn"]
+resource_local_to_scene = true
+script = ExtResource("2_547vt")
+speed = 50.0
+max_hp = 100.0
+damage_resistance = 10.0
+healing_resistance = 15.0
+
+[node name="EnemyPathFollow" type="PathFollow2D"]
+
+[node name="EnemyGeneric" type="CharacterBody2D" parent="." node_paths=PackedStringArray("health_node")]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("1_yg12y")
+stats = SubResource("Resource_d1bfn")
+health_node = NodePath("Health")
+
+[node name="Health" parent="EnemyGeneric" node_paths=PackedStringArray("parent") instance=ExtResource("3_bec11")]
+parent = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="EnemyGeneric"]
+texture = ExtResource("2_wi5vq")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="EnemyGeneric"]
+polygon = PackedVector2Array(-3, -8, 8, 0, -3, 8, -8, 0)
+
+[node name="Debug" type="Node" parent="."]
+
+[node name="Label" type="Label" parent="Debug"]
+offset_left = -10.0
+offset_top = -6.0
+offset_right = 11.0
+offset_bottom = 4.0
+size_flags_horizontal = 4
+text = "speed"
+label_settings = ExtResource("4_l6a2f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Debug"]
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 9.0
+offset_bottom = 20.0
+text = "hider"
+label_settings = ExtResource("4_l6a2f")
+
+[connection signal="final_blow" from="EnemyGeneric/Health" to="EnemyGeneric" method="death"]

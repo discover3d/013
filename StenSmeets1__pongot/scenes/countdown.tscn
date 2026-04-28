@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqg3bsnuaq2mi"]
+
+[ext_resource type="Script" path="res://scenes/countdown.gd" id="1_rnbaj"]
+
+[node name="countdown" type="Label"]
+process_mode = 3
+offset_left = 597.0
+offset_top = 84.0
+offset_right = 683.0
+offset_bottom = 292.0
+theme_override_font_sizes/font_size = 150
+text = "3"
+script = ExtResource("1_rnbaj")
+
+[node name="Timer" type="Timer" parent="."]
+process_mode = 3
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

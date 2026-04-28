@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://6kd6n07s5ti0"]
+
+[ext_resource type="Script" uid="uid://b6ihnlcnj5rlb" path="res://scripts/timer_unit.gd" id="1_m7ljk"]
+
+[node name="TimerUnit" type="Node"]
+script = ExtResource("1_m7ljk")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

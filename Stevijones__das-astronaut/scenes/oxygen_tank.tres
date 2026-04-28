@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://b2bd1o3yp3xd6"]
+
+[ext_resource type="Script" uid="uid://e08hjn28r2us" path="res://scripts/upgrade_data.gd" id="1_n3x1l"]
+
+[resource]
+script = ExtResource("1_n3x1l")
+name = ""
+base_cost = 0.0
+r = 1.15
+base_power = 0.0
+s = 1.12
+metadata/_custom_type_script = "uid://e08hjn28r2us"

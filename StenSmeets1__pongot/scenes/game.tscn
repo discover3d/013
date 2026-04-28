@@ -1,0 +1,187 @@
+[gd_scene load_steps=21 format=3 uid="uid://nx7wspd85su8"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_4n2fe"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_3mjy6"]
+[ext_resource type="Texture2D" uid="uid://cjtroekvofppx" path="res://sprites/player.png" id="3_5yscm"]
+[ext_resource type="PackedScene" uid="uid://c2ns3k8gvmy4n" path="res://scenes/ball.tscn" id="3_823fa"]
+[ext_resource type="PackedScene" uid="uid://c1s46u6oofrhe" path="res://scenes/paused.tscn" id="5_hyp0f"]
+[ext_resource type="PackedScene" uid="uid://bqg3bsnuaq2mi" path="res://scenes/countdown.tscn" id="6_0du2g"]
+[ext_resource type="AudioStream" uid="uid://cc2drg5uu0g2n" path="res://sounds/ball_hit.wav" id="7_nm2l1"]
+[ext_resource type="AudioStream" uid="uid://dw7bwhbrxrm7j" path="res://sounds/point_score.wav" id="8_ha05v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vuit3"]
+size = Vector2(32, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2j78u"]
+size = Vector2(1, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8lhg"]
+size = Vector2(1, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wplf"]
+size = Vector2(8, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ecoq"]
+size = Vector2(8, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yc718"]
+size = Vector2(8, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngv43"]
+size = Vector2(8, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_krov6"]
+size = Vector2(1280, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfbwv"]
+size = Vector2(1280, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsg11"]
+size = Vector2(1280, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnilh"]
+size = Vector2(1280, 8)
+
+[sub_resource type="SystemFont" id="SystemFont_jotfl"]
+font_names = PackedStringArray("Calibri")
+subpixel_positioning = 0
+msdf_pixel_range = 21
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_4n2fe")
+
+[node name="player" type="CharacterBody2D" parent="."]
+position = Vector2(98, 294)
+script = ExtResource("2_3mjy6")
+
+[node name="player_sprite" type="Sprite2D" parent="player"]
+position = Vector2(14.023, 25.9996)
+texture = ExtResource("3_5yscm")
+
+[node name="player_collide" type="CollisionShape2D" parent="player"]
+position = Vector2(14, 26)
+shape = SubResource("RectangleShape2D_vuit3")
+
+[node name="Area2D" type="Area2D" parent="player"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Area2D"]
+position = Vector2(29.5, 26)
+shape = SubResource("RectangleShape2D_2j78u")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="player"]
+stream = ExtResource("7_nm2l1")
+
+[node name="player2" type="CharacterBody2D" parent="."]
+position = Vector2(1151, 294)
+script = ExtResource("2_3mjy6")
+player = "p2"
+
+[node name="player_sprite" type="Sprite2D" parent="player2"]
+position = Vector2(17.0419, 26.004)
+texture = ExtResource("3_5yscm")
+
+[node name="player_collide" type="CollisionShape2D" parent="player2"]
+position = Vector2(17, 26)
+shape = SubResource("RectangleShape2D_vuit3")
+
+[node name="Area2D" type="Area2D" parent="player2"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player2/Area2D"]
+position = Vector2(1.5, 26)
+shape = SubResource("RectangleShape2D_d8lhg")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="player2"]
+stream = ExtResource("7_nm2l1")
+
+[node name="left" type="Area2D" parent="."]
+position = Vector2(0, 320)
+collision_layer = 0
+collision_mask = 2
+
+[node name="left_collide" type="CollisionShape2D" parent="left"]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_0wplf")
+
+[node name="static_left" type="StaticBody2D" parent="left"]
+
+[node name="static_collide" type="CollisionShape2D" parent="left/static_left"]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_4ecoq")
+
+[node name="right" type="Area2D" parent="."]
+position = Vector2(1280, 320)
+collision_layer = 0
+collision_mask = 2
+
+[node name="static_right" type="StaticBody2D" parent="right"]
+
+[node name="static_collide" type="CollisionShape2D" parent="right/static_right"]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_yc718")
+
+[node name="right_collide" type="CollisionShape2D" parent="right"]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_ngv43")
+
+[node name="bottom" type="Area2D" parent="."]
+position = Vector2(576, 640)
+collision_layer = 0
+collision_mask = 2
+
+[node name="static_bottom" type="StaticBody2D" parent="bottom"]
+
+[node name="static_collide" type="CollisionShape2D" parent="bottom/static_bottom"]
+position = Vector2(64, 4)
+shape = SubResource("RectangleShape2D_krov6")
+
+[node name="bottom_collide" type="CollisionShape2D" parent="bottom"]
+position = Vector2(64, 4)
+shape = SubResource("RectangleShape2D_jfbwv")
+
+[node name="top" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="static_top" type="StaticBody2D" parent="top"]
+
+[node name="static_collide" type="CollisionShape2D" parent="top/static_top"]
+position = Vector2(640, -4)
+shape = SubResource("RectangleShape2D_xsg11")
+
+[node name="top_collide" type="CollisionShape2D" parent="top"]
+position = Vector2(640, -4)
+shape = SubResource("RectangleShape2D_jnilh")
+
+[node name="ball" parent="." instance=ExtResource("3_823fa")]
+
+[node name="score" type="Label" parent="."]
+offset_left = 572.0
+offset_top = 3.0
+offset_right = 703.0
+offset_bottom = 130.0
+theme_override_fonts/font = SubResource("SystemFont_jotfl")
+theme_override_font_sizes/font_size = 90
+text = "0-0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="paused" parent="." instance=ExtResource("5_hyp0f")]
+
+[node name="countdown" parent="." instance=ExtResource("6_0du2g")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_nm2l1")
+
+[node name="score_point" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_ha05v")
+
+[connection signal="body_entered" from="player/Area2D" to="player" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="player2/Area2D" to="player2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="left" to="." method="_on_left_body_entered"]
+[connection signal="body_entered" from="right" to="." method="_on_right_body_entered"]
+[connection signal="body_entered" from="bottom" to="." method="_on_bottom_body_entered"]
+[connection signal="body_entered" from="top" to="." method="_on_top_body_entered"]

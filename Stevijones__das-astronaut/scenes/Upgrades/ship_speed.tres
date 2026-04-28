@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://byr1hauwhxgca"]
+
+[ext_resource type="Script" uid="uid://e08hjn28r2us" path="res://scripts/upgrade_data.gd" id="1_x4pt2"]
+
+[resource]
+script = ExtResource("1_x4pt2")
+id = &"ship_speed"
+label = "Ship Speed"
+description = "increase Ship Speed"
+currency_key = &"basic"
+base_cost = 10.0
+cost_ratio = 1.15
+add_per_level = 0.2
+metadata/_custom_type_script = "uid://e08hjn28r2us"

@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1s46u6oofrhe"]
+
+[ext_resource type="Script" path="res://scenes/paused.gd" id="1_k2mmi"]
+
+[node name="paused" type="Label"]
+process_mode = 3
+visible = false
+offset_left = 306.0
+offset_top = 156.0
+offset_right = 1005.0
+offset_bottom = 296.0
+theme_override_font_sizes/font_size = 100
+text = "GAME PAUSED"
+script = ExtResource("1_k2mmi")
+
+[node name="main_menu_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 166.0
+offset_right = 443.0
+offset_bottom = 229.0
+theme_override_font_sizes/font_size = 40
+text = "Main Menu"
+
+[node name="quit_game_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 235.0
+offset_right = 438.0
+offset_bottom = 298.0
+theme_override_font_sizes/font_size = 40
+text = "Quit Game"
+
+[connection signal="pressed" from="main_menu_button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="quit_game_button" to="." method="_on_quit_game_button_pressed"]

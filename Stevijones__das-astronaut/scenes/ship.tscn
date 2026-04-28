@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqtwhpkd4yk57"]
+
+[ext_resource type="Script" uid="uid://c1oyfatpjef2j" path="res://scripts/ship.gd" id="1_q631a"]
+[ext_resource type="Texture2D" uid="uid://c55wk3hu2xajr" path="res://assets/pixel_ship_red.png" id="2_2gnfn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4tobq"]
+radius = 23.0
+height = 74.0
+
+[node name="Ship" type="Node2D"]
+script = ExtResource("1_q631a")
+
+[node name="Anchor" type="Marker2D" parent="."]
+position = Vector2(0, 52)
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_2gnfn")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 9)
+shape = SubResource("CapsuleShape2D_4tobq")
